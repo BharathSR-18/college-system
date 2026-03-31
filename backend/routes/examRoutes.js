@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { createExam, getExams, getExamById, submitExam, getExamResults } = require('../controllers/examController');
+const { protect, authorize } = require('../middleware/auth');
+router.get('/', protect, getExams);
+router.post('/', protect, authorize('staff','admin'), createExam);
+router.get('/:id', protect, getExamById);
+router.post('/:id/submit', protect, authorize('student'), submitExam);
+router.get('/:id/results', protect, authorize('staff','admin'), getExamResults);
+module.exports = router;

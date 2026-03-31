@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { addMaterial, getMaterials, updateMaterial, deleteMaterial, incrementView } = require('../controllers/learningController');
+const { protect, authorize } = require('../middleware/auth');
+router.get('/', protect, getMaterials);
+router.post('/', protect, authorize('staff','admin'), addMaterial);
+router.put('/:id', protect, authorize('staff','admin'), updateMaterial);
+router.delete('/:id', protect, authorize('admin'), deleteMaterial);
+router.put('/:id/view', protect, incrementView);
+module.exports = router;

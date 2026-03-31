@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { createAnnouncement, getAnnouncements, getAllAnnouncements, updateAnnouncement, deleteAnnouncement } = require('../controllers/announcementController');
+const { protect, authorize } = require('../middleware/auth');
+router.post('/', protect, authorize('admin'), createAnnouncement);
+router.get('/', protect, getAnnouncements);
+router.get('/all', protect, authorize('admin'), getAllAnnouncements);
+router.put('/:id', protect, authorize('admin'), updateAnnouncement);
+router.delete('/:id', protect, authorize('admin'), deleteAnnouncement);
+module.exports = router;

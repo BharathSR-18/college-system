@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { enterMarks, getStudentMarks, getClassMarks, publishResults, getReportCard } = require('../controllers/marksController');
+const { protect, authorize } = require('../middleware/auth');
+router.post('/enter', protect, authorize('staff','admin'), enterMarks);
+router.put('/publish', protect, authorize('admin'), publishResults);
+router.get('/class/:class', protect, authorize('staff','admin'), getClassMarks);
+router.get('/student/:id', protect, getStudentMarks);
+router.get('/report/:studentId', protect, getReportCard);
+module.exports = router;

@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const { getAllStaff, addStaff, updateStaff, deleteStaff, updatePortion, getAllPortions, getMyPortions } = require('../controllers/staffController');
+const { protect, authorize } = require('../middleware/auth');
+router.get('/', protect, getAllStaff);
+router.post('/', protect, authorize('admin'), addStaff);
+router.put('/:id', protect, authorize('admin'), updateStaff);
+router.delete('/:id', protect, authorize('admin'), deleteStaff);
+router.post('/portion', protect, authorize('staff'), updatePortion);
+router.get('/portions/all', protect, authorize('admin'), getAllPortions);
+router.get('/portions/mine', protect, authorize('staff'), getMyPortions);
+module.exports = router;

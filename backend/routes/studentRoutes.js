@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { getAllStudents, getStudent, addStudent, updateStudent, deleteStudent, getStudentDashboard } = require('../controllers/studentController');
+const { protect, authorize } = require('../middleware/auth');
+router.get('/', protect, authorize('admin','staff','other_staff'), getAllStudents);
+router.post('/', protect, authorize('admin'), addStudent);
+router.get('/:id/dashboard', protect, getStudentDashboard);
+router.get('/:id', protect, getStudent);
+router.put('/:id', protect, authorize('admin'), updateStudent);
+router.delete('/:id', protect, authorize('admin'), deleteStudent);
+module.exports = router;
